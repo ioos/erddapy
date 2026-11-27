@@ -232,9 +232,7 @@ def _check_substrings(constraint: str) -> bool:
     """Extend the OPeNDAP with extra strings."""
     # The `now` doesn't need this check, it works both quoted and unquoted.
     substrings = ["now+", "now-", "min(", "max("]
-    return any(
-        True for substring in substrings if substring in str(constraint)
-    )
+    return any(True for substring in substrings if substring in constraint)
 
 
 def _is_quoted(url: str) -> bool:
@@ -570,7 +568,7 @@ def get_download_url(  # noqa: PLR0913
     if constraints:
         _constraints = copy.copy(constraints)
         for k, v in _constraints.items():
-            if _check_substrings(v):
+            if _check_substrings(str(v)):
                 continue
             # The valid operators are =, != (not equals),
             # =~ (a regular expression test), <, <=, >, and >=
