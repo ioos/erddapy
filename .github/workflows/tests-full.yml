@@ -24,7 +24,7 @@ jobs:
     - name: Install library
       run: |
         python -m pip install --group docs
-        python -m pip install -e .
+        python -m pip install -e .[all]
 
     - name: Run tests with coverage
       # Use the --record-mode=rewrite if you need to re-record the cassetts.
