@@ -8,13 +8,9 @@ repos:
     - id: end-of-file-fixer
     - id: check-docstring-first
     - id: check-added-large-files
-      exclude_types: [yaml]
     - id: check-json
     - id: check-merge-conflict
     - id: check-yaml
-    - id: requirements-txt-fixer
-    - id: file-contents-sorter
-      files: requirements-dev.txt
 
 - repo: https://github.com/pre-commit/mirrors-mypy
   rev: v2.4.1
@@ -75,6 +71,11 @@ repos:
   rev: v0.1.0
   hooks:
     - id: nb-strip-paths
+
+- repo: https://github.com/dosisod/refurb
+  rev: v2.3.1
+  hooks:
+    - id: refurb
 
 - repo: https://github.com/tox-dev/pyproject-fmt
   rev: v2.31.2
