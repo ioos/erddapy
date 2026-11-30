@@ -20,8 +20,7 @@ def _griddap_get_constraints(
     xmlns = "https://www.unidata.ucar.edu/namespaces/netcdf/ncml-2.2"
 
     ncml_url = f"{dataset_url}.ncml"
-    res = urlopen(ncml_url)
-    xml = res.read().decode("utf-8")
+    xml = urlopen(ncml_url).read().decode("utf-8")
     root = ET.fromstring(xml)  # noqa: S314
 
     variables = root.findall(f"{{{xmlns}}}variable")

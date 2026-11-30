@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import copy
 import functools
 import hashlib
 import re
@@ -147,9 +148,9 @@ class ERDDAP:
             self._build_info_uncached,
         )
 
-    def _build_info_uncached(self) -> tuple[str | None, str | None]:
+    def _build_info_uncached(self) -> tuple[str, str]:
         """ERDDAP server build_info."""
-        build_info: tuple[str | None, str | None] = (None, None)
+        build_info: tuple[str, str] = ("", "")
         metrics = f"{self.server}/metrics"
         try:
             ret = urlopen(metrics)
@@ -157,12 +158,12 @@ class ERDDAP:
             for line in text.decode().splitlines():
                 if line.strip().startswith("ERDDAP_build_info"):
                     break
-            match = re.search(
-                r'deployment_info="([^"]+)".*?version_full="([^"]+)"',
+            version_full = re.findall(r'version_full="([^"]+)"|$', line)[0]
+            deployment_info = re.findall(
+                r'deployment_info="([^"]+)".*?|$',
                 line,
-            )
-            if match:
-                build_info = match.group(2), match.group(1)
+            )[0]
+            build_info = version_full, deployment_info
         except (
             requests.exceptions.HTTPError,
             requests.exceptions.ConnectionError,
@@ -562,7 +563,7 @@ class ERDDAP:
             var = variables[vname]
             for k, v in kwargs.items():
                 # Attributes must always be a string.
-                _k = str(k)
+                _k = copy.copy(k)
                 if callable(v):
                     has_value_flag = v(var.get(_k, None))
                     if not has_value_flag:

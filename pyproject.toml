@@ -6,7 +6,8 @@ requires = [ "setuptools>=42", "setuptools-scm" ]
 name = "erddapy"
 description = "Python interface for ERDDAP"
 readme = "README.md"
-license = { file = "LICENSE.txt" }
+license = "BSD-3-Clause"
+license-files = [ "LICENSE.txt" ]
 maintainers = [
   { name = "Alex Kerney", email = "akerney@gmri.org" },
   { name = "Callum Rollo", email = "c.rollo@outlook.com" },
@@ -26,6 +27,19 @@ dependencies = [
   "pandas",
   "requests",
 ]
+optional-dependencies.all = [ "erddapy[extras,objects]" ]
+optional-dependencies.extras = [
+  "joblib",
+]
+optional-dependencies.objects = [
+  "dask",
+  "netcdf4",
+  "scitools-iris>=3.3",
+  "xarray",
+]
+urls.documentation = "https://ioos.github.io/erddapy"
+urls.homepage = "https://github.com/ioos/erddapy"
+urls.repository = "https://github.com/ioos/erddapy"
 entry-points."xarray.backends".erddapy = "erddapy.xarray_erddap:ERDDAPyBackendEntrypoint"
 
 [dependency-groups]
@@ -47,17 +61,6 @@ docs = [
   "regionmask>=0.9",
   "sphinx",
   { include-group = "dev" },
-  { include-group = "objects" },
-  { include-group = "extras" },
-]
-extras = [
-  "joblib",
-]
-objects = [
-  "dask",
-  "netcdf4",
-  "scitools-iris>=3.3",
-  "xarray",
 ]
 urls.documentation = "https://ioos.github.io/erddapy"
 urls.homepage = "https://github.com/ioos/erddapy"

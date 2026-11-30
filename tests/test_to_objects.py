@@ -1,34 +1,31 @@
 """Test converting to other data models objects."""
 
 import sys
-
-try:
-    import dask
-
-    # netcdf-c is not thread safe and iris doesn't limit that.
-    dask.config.set(scheduler="single-threaded")
-except ImportError:
-    pass
-
-try:
-    import iris
-
-    IRIS_INSTALLED = True
-except ImportError:
-    IRIS_INSTALLED = False
+from contextlib import suppress
 
 import pytest
 import requests
 import xarray as xr
 
-try:
+from erddapy import ERDDAP
+
+with suppress(ImportError):
+    # netcdf-c is not thread safe and iris doesn't limit that.
+    import dask
+
+    dask.config.set(scheduler="single-threaded")
+
+IRIS_INSTALLED = False
+with suppress(ImportError):
+    import iris
+
+    IRIS_INSTALLED = True
+
+NETCDF4_INSTALLED = False
+with suppress(ImportError):
     import netCDF4  # noqa: F401
 
     NETCDF4_INSTALLED = True
-except ImportError:
-    NETCDF4_INSTALLED = False
-
-from erddapy import ERDDAP
 
 
 @pytest.fixture
