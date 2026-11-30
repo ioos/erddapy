@@ -60,8 +60,6 @@ docs = [
   "regionmask>=0.9",
   "sphinx",
   { include-group = "dev" },
-  { include-group = "objects" },
-  { include-group = "extras" },
 ]
 urls.documentation = "https://ioos.github.io/erddapy"
 urls.homepage = "https://github.com/ioos/erddapy"
