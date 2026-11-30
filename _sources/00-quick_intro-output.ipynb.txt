@@ -28,10 +28,10 @@
    "execution_count": 1,
    "metadata": {
     "execution": {
-     "iopub.execute_input": "2026-11-04T12:42:16.997359Z",
-     "iopub.status.busy": "2026-11-04T12:42:16.997223Z",
-     "iopub.status.idle": "2026-11-04T12:42:17.335341Z",
-     "shell.execute_reply": "2026-11-04T12:42:17.334550Z"
+     "iopub.execute_input": "2026-11-30T18:46:09.696250Z",
+     "iopub.status.busy": "2026-11-30T18:46:09.696119Z",
+     "iopub.status.idle": "2026-11-30T18:46:10.078299Z",
+     "shell.execute_reply": "2026-11-30T18:46:10.077795Z"
     }
    },
    "outputs": [],
@@ -60,10 +60,10 @@
    "execution_count": 2,
    "metadata": {
     "execution": {
-     "iopub.execute_input": "2026-11-04T12:42:17.337400Z",
-     "iopub.status.busy": "2026-11-04T12:42:17.337160Z",
-     "iopub.status.idle": "2026-11-04T12:42:20.956056Z",
-     "shell.execute_reply": "2026-11-04T12:42:20.955506Z"
+     "iopub.execute_input": "2026-11-30T18:46:10.079869Z",
+     "iopub.status.busy": "2026-11-30T18:46:10.079686Z",
+     "iopub.status.idle": "2026-11-30T18:46:12.819516Z",
+     "shell.execute_reply": "2026-11-30T18:46:12.818991Z"
     }
    },
    "outputs": [
@@ -210,10 +210,10 @@
    "execution_count": 3,
    "metadata": {
     "execution": {
-     "iopub.execute_input": "2026-11-04T12:42:20.987498Z",
-     "iopub.status.busy": "2026-11-04T12:42:20.987331Z",
-     "iopub.status.idle": "2026-11-04T12:42:20.990411Z",
-     "shell.execute_reply": "2026-11-04T12:42:20.989875Z"
+     "iopub.execute_input": "2026-11-30T18:46:12.846387Z",
+     "iopub.status.busy": "2026-11-30T18:46:12.846227Z",
+     "iopub.status.idle": "2026-11-30T18:46:12.849124Z",
+     "shell.execute_reply": "2026-11-30T18:46:12.848705Z"
     }
    },
    "outputs": [
@@ -264,10 +264,10 @@
    "execution_count": 4,
    "metadata": {
     "execution": {
-     "iopub.execute_input": "2026-11-04T12:42:20.991916Z",
-     "iopub.status.busy": "2026-11-04T12:42:20.991765Z",
-     "iopub.status.idle": "2026-11-04T12:42:21.048205Z",
-     "shell.execute_reply": "2026-11-04T12:42:21.047660Z"
+     "iopub.execute_input": "2026-11-30T18:46:12.850206Z",
+     "iopub.status.busy": "2026-11-30T18:46:12.850086Z",
+     "iopub.status.idle": "2026-11-30T18:46:13.106189Z",
+     "shell.execute_reply": "2026-11-30T18:46:13.105709Z"
     }
    },
    "outputs": [
@@ -312,10 +312,6 @@
        "      <td>Integrated Ocean Observing System (IOOS)</td>\n",
        "    </tr>\n",
        "    <tr>\n",
-       "      <th>test_parquet_2aae_6749_6a70</th>\n",
-       "      <td>???</td>\n",
-       "    </tr>\n",
-       "    <tr>\n",
        "      <th>etopo5_EDDGridCopy</th>\n",
        "      <td>NOAA Marine Geology and Geophysics (MGG)</td>\n",
        "    </tr>\n",
@@ -327,18 +323,22 @@
        "      <th>by_the_numbers</th>\n",
        "      <td>NOAA/NOS/IOOS</td>\n",
        "    </tr>\n",
+       "    <tr>\n",
+       "      <th>processed_asset_inventory</th>\n",
+       "      <td>NOAA/NOS/IOOS</td>\n",
+       "    </tr>\n",
        "  </tbody>\n",
        "</table>\n",
        "</div>"
       ],
       "text/plain": [
-       "                                                          institution\n",
-       "datasetID                                                            \n",
-       "allDatasets                  Integrated Ocean Observing System (IOOS)\n",
-       "test_parquet_2aae_6749_6a70                                       ???\n",
-       "etopo5_EDDGridCopy           NOAA Marine Geology and Geophysics (MGG)\n",
-       "ra_regional_boundaries                                  NOAA/NOS/IOOS\n",
-       "by_the_numbers                                          NOAA/NOS/IOOS"
+       "                                                        institution\n",
+       "datasetID                                                          \n",
+       "allDatasets                Integrated Ocean Observing System (IOOS)\n",
+       "etopo5_EDDGridCopy         NOAA Marine Geology and Geophysics (MGG)\n",
+       "ra_regional_boundaries                                NOAA/NOS/IOOS\n",
+       "by_the_numbers                                        NOAA/NOS/IOOS\n",
+       "processed_asset_inventory                             NOAA/NOS/IOOS"
       ]
      },
      "execution_count": 4,
@@ -394,7 +394,7 @@
    "name": "python",
    "nbconvert_exporter": "python",
    "pygments_lexer": "ipython3",
-   "version": "3.14.8"
+   "version": "3.15.2"
   }
  },
  "nbformat": 4,
