@@ -148,9 +148,9 @@ class ERDDAP:
             self._build_info_uncached,
         )
 
-    def _build_info_uncached(self) -> tuple[str | None, str | None]:
+    def _build_info_uncached(self) -> tuple[str, str]:
         """ERDDAP server build_info."""
-        build_info: tuple[str | None, str | None] = (None, None)
+        build_info: tuple[str, str] = ("", "")
         metrics = f"{self.server}/metrics"
         try:
             ret = urlopen(metrics)
