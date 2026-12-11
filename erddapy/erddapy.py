@@ -427,6 +427,51 @@ class ERDDAP:
         [1] Download a ISO-8859-1 .csv file with line 1: name (units).
             Times are ISO 8601 strings.
 
+        The default ``csvp`` response includes units in the column names,
+        such as ``date (UTC)``. If you explicitly request ``response="csv"``,
+        the units are on a separate second line. Use ``skiprows=[1]`` to
+        keep the original variable names without reading that units line as
+        a data record. Do not skip that line when using ``csvp``.
+
+        For example, the following selects five variables from an
+        `archived Irish beach litter monitoring subset
+        <https://spreadsheettoapp.ai/case-studies/emodnet-beach-litter>`_
+        (the linked snapshot includes the source citation and original CSV):
+
+        .. code-block:: python
+
+            from erddapy import ERDDAP
+
+            e = ERDDAP(
+                server="https://erddap.emodnet-chemistry.eu/erddap",
+                protocol="tabledap",
+            )
+            e.dataset_id = "BEACH_LITTER"
+            e.variables = [
+                "survey_code", "date", "survey_length", "type_code", "abundance",
+            ]
+            e.constraints = {
+                "country_code=": "IE",
+                "data_policy=": "CB",
+                "survey_type=": "MSFD_monitoring",
+                "litter_reference_list=": "OSPAR",
+                "date>=": "2023-01-01T00:00:00Z",
+                "date<": "2024-01-01T00:00:00Z",
+            }
+            raw = e.to_pandas(response="csv")
+            df = e.to_pandas(
+                response="csv",
+                skiprows=[1],
+                dtype={"survey_code": str, "type_code": str},
+            )
+
+        In the v2025 data snapshot, ``raw`` has 2305 rows (including the
+        units line, where the date field is "UTC"). ``df`` has 2304
+        observation-category rows and 18 distinct survey codes. The 2162
+        recorded zero counts are data, not missing observations; missing
+        survey lengths are represented as NaN. Calling ``df.dropna()``
+        without a subset would discard every row in this example.
+
         requests_kwargs: kwargs to be passed to urlopen method.
         **kw: kwargs to be passed to third-party library (pandas).
         """
