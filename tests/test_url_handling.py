@@ -103,3 +103,11 @@ def test_quoting():
     )
     data = urlopen(url, requests_kwargs={"timeout": 120})
     assert data is not None
+
+
+def test__sort_url_keeps_every_constraint():
+    """Test _sort_url with constraints without "=" and repeated operators."""
+    base = "https://erddap.ioos.us/erddap/tabledap/d.csv?"
+    url = f"{base}time,station&time>0&lat<41&lat!=1&lat!=2&distinct()"
+    expected = f"{base}station,time&distinct()&lat!=1&lat!=2&lat<41&time>0"
+    assert _sort_url(url) == expected
