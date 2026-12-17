@@ -6,7 +6,7 @@ import pytest
 import xarray as xr
 
 try:
-    import netCDF4  # noqa: F401
+    import netCDF4
 
     NETCDF4_INSTALLED = True
 except ImportError:
@@ -92,3 +92,24 @@ def test_griddap_opendap_slice():
         urllib.parse.urlparse(url_history).query
         == urllib.parse.urlparse(url).query
     )
+
+
+@pytest.mark.parametrize(
+    "drop_variables", ["salinity", ["salinity", "pressure"]]
+)
+def test_drop_variables(monkeypatch, tmp_path, drop_variables):
+    """Exclude requested variables when opening a netCDF response."""
+    path = tmp_path / "profile.nc"
+    source = xr.Dataset({"temperature": 12, "salinity": 34, "pressure": 10})
+    source.to_netcdf(path, engine="netcdf4")
+    monkeypatch.setattr(
+        "erddapy.core.interfaces._nc_dataset",
+        lambda *_: netCDF4.Dataset(path),
+    )
+
+    with xr.open_dataset(
+        f"{base}.nc",
+        engine="erddapy",
+        drop_variables=drop_variables,
+    ) as result:
+        xr.testing.assert_identical(result, source.drop_vars(drop_variables))
