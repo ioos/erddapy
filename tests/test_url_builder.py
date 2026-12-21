@@ -1,5 +1,6 @@
 """Test URL builders."""
 
+import datetime as dt
 import re
 
 import pytest
@@ -47,6 +48,16 @@ def test_search_normalization(e):
     )
     assert "sea_water_practical_salinity" in search_url
     assert "timeseries" in search_url
+
+
+def test_search_url_datetime_time_constraints(e):
+    """Test search URL with datetime objects as time constraints."""
+    min_time = dt.datetime(2000, 3, 23, tzinfo=dt.UTC)
+    max_time = dt.datetime(2000, 3, 30, 14, 8, tzinfo=dt.UTC)
+    url = e.get_search_url(min_time=min_time, max_time=max_time)
+    options = _url_to_dict(url)
+    assert options["minTime="] == str(parse_dates(min_time))
+    assert options["maxTime="] == str(parse_dates(max_time))
 
 
 @pytest.mark.web
