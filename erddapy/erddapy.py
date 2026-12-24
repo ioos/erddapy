@@ -555,7 +555,9 @@ class ERDDAP:
             ['latitude', 'longitude', 'time', 'depth']
 
         """
-        variables = self._get_variables(dataset_id=dataset_id)
+        variables = self._get_variables(
+            dataset_id=dataset_id or self.dataset_id,
+        )
         # Virtually the same code as the netCDF4 counterpart.
         vs = []
         has_value_flag = False

@@ -4,7 +4,6 @@ import copy
 import datetime as dt
 import functools
 import io
-from collections import OrderedDict
 from typing import TYPE_CHECKING, Any, BinaryIO
 from urllib import parse
 
@@ -78,17 +77,9 @@ def _sort_url(url: str) -> str:
     """Return a URL with sorted variables and constraints for hashing."""
     parts = parse.urlparse(url)
     if parts.query:
-        query = parts.query.split("&", maxsplit=1)
-        if len(query) == 1:
-            variables = parts.query
-            constraints = ""
-        else:
-            variables, constraints = parts.query.split("&", maxsplit=1)
+        variables, *constraints = parts.query.split("&")
         sorted_variables = ",".join(sorted(variables.split(",")))
-        sorted_query = OrderedDict(
-            sorted(dict(parse.parse_qsl(constraints)).items()),
-        )
-        sorted_query_str = parse.unquote(parse.urlencode(sorted_query))
+        sorted_query_str = "&".join(sorted(constraints))
         sorted_url = f"{parts.scheme}://{parts.netloc}{parts.path}?{parts.params}{sorted_variables}&{sorted_query_str}{parts.fragment}"
     else:
         sorted_url = url
