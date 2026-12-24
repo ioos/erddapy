@@ -30,10 +30,13 @@ if XARRAY_IMPORT:
             self,
             filename_or_obj: T_PathFileOrDataStore,
             *,
-            drop_variables: str | Iterable[str] | None = None,  # noqa: ARG002
+            drop_variables: str | Iterable[str] | None = None,
         ) -> xr.Dataset:
             """Open ERDDAP URLs as xarray datasets."""
-            return open_erddap_dataset(filename_or_obj)
+            return open_erddap_dataset(
+                filename_or_obj,
+                drop_variables=drop_variables,
+            )
 
         open_dataset_parameters = ("filename_or_obj", "drop_variables")
 
@@ -41,6 +44,7 @@ if XARRAY_IMPORT:
 
     def open_erddap_dataset(
         filename_or_obj: T_PathFileOrDataStore,
+        drop_variables: str | Iterable[str] | None = None,
     ) -> xr.Dataset:
         """Open an ERDDAP URL response as an xarray object."""
         if not _is_url(filename_or_obj):
@@ -54,4 +58,8 @@ if XARRAY_IMPORT:
             filename_or_obj = _make_opendap(url)
             response = "opendap"
 
-        return to_xarray(url, response=response)
+        return to_xarray(
+            url,
+            response=response,
+            xarray_kwargs={"drop_variables": drop_variables},
+        )
