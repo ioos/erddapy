@@ -228,10 +228,12 @@ def _format_constraints_url(kwargs: dict) -> str:
     return "".join([f"&{k}{v}" for k, v in kwargs.items()])
 
 
-def _check_substrings(constraint: str) -> bool:
+def _check_substrings(constraint: str | dt.datetime) -> bool:
     """Extend the OPeNDAP with extra strings."""
     # The `now` doesn't need this check, it works both quoted and unquoted.
     substrings = ["now+", "now-", "min(", "max("]
+    if isinstance(constraint, dt.datetime):
+        constraint = str(constraint)
     return any(True for substring in substrings if substring in constraint)
 
 

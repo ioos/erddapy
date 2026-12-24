@@ -2,6 +2,7 @@
 
 import re
 
+import pandas as pd
 import pytest
 import requests
 
@@ -53,7 +54,7 @@ def test_search_normalization(e):
 @pytest.mark.vcr
 def test_search_url_valid_request(e):
     """Test a valid search URL request."""
-    min_time = "2000-03-23T00:00:00Z"
+    min_time = pd.to_datetime("2000-03-23T00:00:00Z")
     max_time = "2000-03-30T14:08:00Z"
     kw = {"min_time": min_time, "max_time": max_time}
     url = e.get_search_url(**kw)
