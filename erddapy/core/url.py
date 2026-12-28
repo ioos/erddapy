@@ -68,7 +68,7 @@ def quote_url(url: str) -> str:
         return url
     # We should always quote some queries.
     if "?" in url:
-        base, unquoted = url.split("?")
+        base, unquoted = url.split("?", 1)
         url = f"{base}?{parse.quote_plus(unquoted)}"
     return url
 

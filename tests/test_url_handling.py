@@ -5,7 +5,12 @@ import io
 import pytest
 import requests
 
-from erddapy.core.url import _sort_url, check_url_response, urlopen
+from erddapy.core.url import (
+    _sort_url,
+    check_url_response,
+    quote_url,
+    urlopen,
+)
 
 
 @pytest.mark.web
@@ -103,3 +108,10 @@ def test_quoting():
     )
     data = urlopen(url, requests_kwargs={"timeout": 120})
     assert data is not None
+
+
+def test_quote_url_question_mark_in_constraint():
+    """A `?` in a constraint, like in a regex, must be quoted too."""
+    base = "https://standards.sensors.ioos.us/erddap/tabledap/dataset.csv"
+    url = quote_url(f'{base}?time&station=~"(a|b)?c"')
+    assert url == f"{base}?time%26station%3D~%22%28a%7Cb%29%3Fc%22"
