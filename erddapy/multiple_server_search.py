@@ -21,12 +21,15 @@ from erddapy.servers.servers import servers
 OptionalStr = str | None
 
 
-def _format_results(dfs: list[dict[str, pd.DataFrame]]) -> pd.DataFrame:
+def _format_results(dfs: list[dict[str, pd.DataFrame] | None]) -> pd.DataFrame:
     """Format dictionary of results into a Pandas dataframe."""
     # we return None for bad server, so we need to filter them here
-    return pd.concat(
-        [next(iter(df.values())) for df in dfs if df is not None],
-    ).reset_index(drop=True)
+    frames = [next(iter(df.values())) for df in dfs if df is not None]
+    if not frames:
+        return pd.DataFrame(
+            columns=["Title", "Institution", "Dataset ID", "Server url"],
+        )
+    return pd.concat(frames).reset_index(drop=True)
 
 
 def fetch_results(

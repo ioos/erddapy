@@ -4,7 +4,11 @@ import sys
 
 import pytest
 
-from erddapy.multiple_server_search import fetch_results, search_servers
+from erddapy.multiple_server_search import (
+    advanced_search_servers,
+    fetch_results,
+    search_servers,
+)
 
 try:
     import joblib  # noqa: F401
@@ -132,3 +136,46 @@ def test_search_servers_with_a_list_parallel_false(servers_list):
 
     assert df is not None
     assert not df.empty
+
+
+def test_search_servers_returns_empty_dataframe_when_all_servers_fail(
+    monkeypatch,
+):
+    """A failed search on every server returns an empty DataFrame."""
+    monkeypatch.setattr(
+        "erddapy.multiple_server_search._multi_urlopen",
+        lambda _url: None,
+    )
+    df = search_servers(
+        query="glider",
+        servers_list=["https://erddap.example/erddap"],
+        parallel=False,
+    )
+    assert df.empty
+    assert list(df.columns) == [
+        "Title",
+        "Institution",
+        "Dataset ID",
+        "Server url",
+    ]
+
+
+def test_advanced_search_servers_returns_empty_dataframe_when_all_servers_fail(
+    monkeypatch,
+):
+    """A failed advanced search on every server returns an empty DataFrame."""
+    monkeypatch.setattr(
+        "erddapy.multiple_server_search._multi_urlopen",
+        lambda _url: None,
+    )
+    df = advanced_search_servers(
+        servers_list=["https://erddap.example/erddap"],
+        search_for="glider",
+    )
+    assert df.empty
+    assert list(df.columns) == [
+        "Title",
+        "Institution",
+        "Dataset ID",
+        "Server url",
+    ]
